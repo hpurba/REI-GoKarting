@@ -12,3 +12,4 @@ runtime_log.txt
 # Keep original camera footage local
 *.mov
 *.mp4
+!docs/media/rei-go-kart.mp4

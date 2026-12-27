@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="332" viewBox="0 0 1240 332" role="img" aria-labelledby="name meaning">
+  <title id="name">Rei’s go-kart indicator after startup</title>
+  <desc id="meaning">Switch released, GPIO 25 is high and the LED on GPIO 18 is off. Switch pressed, GPIO 25 is low and the LED is on.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2=".8">
+      <stop stop-color="#1b3356"/><stop offset="1" stop-color="#0b1427"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2=".3" y2="1">
+      <stop stop-color="#4c5b70"/><stop offset=".31" stop-color="#1b2538"/>
+      <stop offset=".68" stop-color="#101726"/><stop offset="1" stop-color="#253045"/>
+    </linearGradient>
+    <linearGradient id="aluminium" x2=".3" y2="1">
+      <stop stop-color="#f5fbff"/><stop offset=".24" stop-color="#a4b8cf"/>
+      <stop offset=".6" stop-color="#647892"/><stop offset="1" stop-color="#b4c7dc"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffb820" stop-opacity=".62"/><stop offset="1" stop-color="#ffab19" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="checks" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)">
+      <path fill="#4779ba" d="M0 0h16v16H0zM16 16h16v16H16z"/>
+    </pattern>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#9dcbff" opacity=".24"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="5" fill="#c4d5e6"/><path d="M-3 0l1.5-2.6h3L3 0 1.5 2.6h-3Z" fill="#192638"/>
+    </g>
+    <path id="rim" d="M-58 102C-96 83-117 48-117-1a117 117 0 0 1 234 0c0 49-21 84-59 103Q0 126-58 102Z"/>
+    <g id="chevron" fill="none" stroke="#7294be" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0l9 10-9 10m13-20 9 10-9 10"/>
+    </g>
+  </defs>
+  <rect width="1240" height="332" rx="22" fill="#091326"/>
+  <path d="M22 0h355L261 332H22Q0 332 0 310V22Q0 0 22 0" fill="url(#panel)"/>
+  <path d="M22 0h355L261 332H22Q0 332 0 310V22Q0 0 22 0" fill="url(#mesh)"/>
+  <path d="M340 0h19L243 332h-19zM366 0h6L256 332h-6z" fill="#2679ff"/>
+  <path d="M0 248h207l-29 84H22Q0 332 0 310Z" fill="url(#checks)" opacity=".4"/>
+  <!-- A steering wheel illustration, separate from the logic table. -->
+  <g transform="translate(167 170)" stroke-linejoin="round">
+    <use href="#rim" stroke="#060c15" stroke-width="46" fill="none"/>
+    <path d="M-118-20-23-13Q0-25 23-13L118-20V15L38 23 15 110H-15L-38 23-118 15Z" fill="url(#aluminium)" stroke="#081326" stroke-width="5"/>
+    <path d="M-6 51l6-10 6 10v34l-6 7-6-7ZM49 0l5-4h34l5 4-5 5H54ZM-49 0l-5-4h-34l-5 4 5 5h34Z" fill="#1a2d47"/>
+    <g fill="none">
+      <use href="#rim" stroke="url(#rubber)" stroke-width="36"/>
+      <use href="#rim" stroke="#657a95" stroke-width="2" stroke-dasharray="5 6" transform="scale(.9)" opacity=".7"/>
+      <path d="M-117 4Q-116-32-100-59M117 4Q116-32 100-59" stroke="#1260e7" stroke-width="38" stroke-linecap="round"/>
+      <path d="M-120 5Q-119-31-103-60M120 5Q119-31 103-60" stroke="#448cff" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-11-118Q0-119 11-118" stroke="#f8ce49" stroke-width="37"/>
+      <path d="M-78-97Q-53-119-17-123M17-123Q53-119 78-97" stroke="#9daec1" stroke-width="3" opacity=".5"/>
+    </g>
+    <circle r="44" fill="#0a1223" stroke="#576c88" stroke-width="3"/>
+    <circle r="27" fill="#165ed4" stroke="#488efa" stroke-width="2"/>
+    <path d="M-6-18H10L1-4H13L-8 18-2 4H-14Z" fill="#fff"/>
+    <use href="#bolt" x="0" y="-35"/><use href="#bolt" x="31" y="-17"/>
+    <use href="#bolt" x="-31" y="-17"/><use href="#bolt" x="0" y="35"/>
+    <use href="#bolt" x="31" y="17"/><use href="#bolt" x="-31" y="17"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <g fill="#a9c5eb" font-size="23" letter-spacing="2">
+      <text x="401" y="66">SWITCH</text>
+      <text x="707" y="66">GPIO 25</text>
+      <text x="974" y="66">GPIO 18 · LED</text>
+    </g>
+    <rect x="365" y="89" width="837" height="91" rx="13" fill="#152640"/>
+    <rect x="365" y="195" width="837" height="91" rx="13" fill="#193663" stroke="#3579eb" stroke-width="2"/>
+    <g font-size="37" fill="#f5f9ff">
+      <text x="401" y="148">Released</text><text x="401" y="254">Pressed</text>
+      <text x="707" y="148">HIGH</text><text x="707" y="254">LOW</text>
+      <text x="1047" y="148">OFF</text><text x="1047" y="254" fill="#ffdb53">ON</text>
+    </g>
+    <use href="#chevron" x="628" y="124"/><use href="#chevron" x="628" y="230"/>
+    <use href="#chevron" x="895" y="124"/><use href="#chevron" x="895" y="230"/>
+    <circle cx="993" cy="134" r="20" fill="#091326" stroke="#8298b7" stroke-width="4"/>
+    <circle cx="993" cy="240" r="48" fill="url(#light)"/>
+    <circle cx="993" cy="240" r="20" fill="#ffcd27" stroke="#ffed95" stroke-width="4"/>
+    <circle cx="987" cy="234" r="6" fill="#fff4c1"/>
+  </g>
+</svg>

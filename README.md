@@ -1,22 +1,31 @@
 # Rei’s Go-Kart 🏁
 
-Rei can cut engine power right from the steering wheel. A Raspberry Pi reads the switch and turns on an indicator while he holds it.
+Rei’s in the little blue kart. The camera is on the one trying to keep up.
 
-## What the light says
+<p align="center">
+  <a href="https://raw.githubusercontent.com/hpurba/REI-GoKarting/main/docs/media/rei-go-kart.mp4"><img src="docs/media/side-by-side.gif" width="800" alt="Rei in a white helmet pulls alongside the camera kart in his blue go-kart, then noses ahead"></a>
+</p>
 
-[The Python controller](bootupscript.py) starts with two slow flashes. Eight seconds later, the switch takes over.
+<p align="center">
+  <strong>Full 25-second run with engine sound</strong><br>
+  <a href="https://raw.githubusercontent.com/hpurba/REI-GoKarting/main/docs/media/rei-go-kart.mp4">1080p MP4 · 44 MiB</a> &nbsp; · &nbsp;
+  <a href="https://github.com/hpurba/REI-GoKarting/releases/download/kart-run/rei-go-kart-4k.mp4">Original-quality 4K MP4 · 246 MiB</a>
+</p>
 
-| Moment | Indicator |
-| --- | --- |
-| Power up | Two slow flashes. Two seconds on, two seconds off, twice. |
-| Press the switch | The light stays on while the switch is held. |
-| Release it | The light goes out. |
-| Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal | Ten quick flashes in one second, then the Pi releases the GPIO pins. |
+## One switch on the wheel
 
-The Pi reads an active-low signal on **GPIO 25** and drives the LED on **GPIO 18**. The LED reports switch position. It cannot confirm that the engine has stopped.
+Rei can cut engine power right from the steering wheel. A Raspberry Pi reads the switch and drives an LED. That gives the kart a little start-up ritual.
 
-## In the garage
+**At startup**, the [Python script](bootupscript.py) flashes the LED twice, two seconds on and two seconds off each time. After eight seconds, the switch takes over.
 
-- [Run the indicator](docs/setup.md) on a Raspberry Pi or start it automatically at boot.
-- [Test the LED](misc_scripts/led_on.py) with a steady light before trying the switch.
-- [Time a battery run](misc_scripts/batterylifetest.py) with a log of elapsed time every minute.
+![Released means GPIO 25 reads high and the LED on GPIO 18 is off. Pressed means GPIO 25 reads low and the LED is on.](docs/images/indicator.svg)
+
+**In the pits**, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal. The LED flashes ten times in one second before the script releases the GPIO pins.
+
+The engine cut-off is separate from the Python code. The LED shows the switch position and cannot confirm that the engine has stopped.
+
+## Garage notes
+
+- [Set up the Pi](docs/setup.md) and run the indicator on boot.
+- [Check the LED](misc_scripts/led_on.py) with a steady light.
+- [Time a battery run](misc_scripts/batterylifetest.py) by logging elapsed time once a minute.
