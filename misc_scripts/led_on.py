@@ -1,4 +1,4 @@
-# Send to raspberry pi: scp led_on.py pi@192.168.1.39:~/led_on.py
+# See docs/setup.md for the Raspberry Pi bench test.
 # Run: python3 led_on.py
 import RPi.GPIO as GPIO
 import time

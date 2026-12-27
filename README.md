@@ -1,85 +1,22 @@
-# How to ssh to the Raspberry Pi:
-## 1. SSH to the pi:
-```
-ssh pi@192.168.1.39
-```
-Use the password:
-```
-raspberry
-```
-## 2. In a new terminal window, upload the code with secure copy:
-```
-scp bootupscript.py pi@192.168.1.39:~/bootupscript.py
-```
-Use the password:
-```
-raspberry
-```
-## 3. In the ssh window, run the code:
-```
-pi@raspberrypi:~ $ python3 bootupscript.py
-```
+# Rei’s Go-Kart 🏁
 
-### Notes
-Running this on the pi will give you the ip address:
-```
-hostname -I
-```
+Rei can cut engine power right from the steering wheel. A Raspberry Pi reads the switch and turns on an indicator while he holds it.
 
-# How to setup script to run on boot
-Navigate to here: 
-```
-cd /etc/systemd/system
-```
-Edit the boot script:
-```
-sudo nano mybootscript.service
-```
-Boot script (Remember to save and exit):
-```
-[Unit]
-Description=My Startup Script
-After=network.target
+## What the light says
 
-[Service]
-ExecStart=/usr/bin/python3 /home/pi/bootupscript.py
-Restart=always
-User=pi
-WorkingDirectory=/home/pi
-StandardOutput=inherit
-StandardError=inherit
+[The Python controller](bootupscript.py) starts with two slow flashes. Eight seconds later, the switch takes over.
 
-[Install]
-WantedBy=multi-user.target
-```
-Enable it!
-```
-sudo systemctl enable mybootscript.service
-sudo systemctl start mybootscript.service
-sudo systemctl status mybootscript.service
-sudo reboot
-```
-Stop it temporarily
-```
-sudo systemctl stop mybootscript.service
-```
-Stop from future reboots:
-```
-sudo systemctl disable myscript.service
-```
+| Moment | Indicator |
+| --- | --- |
+| Power up | Two slow flashes. Two seconds on, two seconds off, twice. |
+| Press the switch | The light stays on while the switch is held. |
+| Release it | The light goes out. |
+| Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal | Ten quick flashes in one second, then the Pi releases the GPIO pins. |
 
+The Pi reads an active-low signal on **GPIO 25** and drives the LED on **GPIO 18**. The LED reports switch position. It cannot confirm that the engine has stopped.
 
-# Controlling the pi
-## Shutdown
-Run this commmand to shutdown:
-```
-sudo shutdown -h now
-```
-Shut down after 5 minutes:
-```
-sudo shutdown -h +5
-```
-Shut down at a specific time (e.g., 8:30 PM):
-```
-sudo shutdown -h 20:30
-```
+## In the garage
+
+- [Run the indicator](docs/setup.md) on a Raspberry Pi or start it automatically at boot.
+- [Test the LED](misc_scripts/led_on.py) with a steady light before trying the switch.
+- [Time a battery run](misc_scripts/batterylifetest.py) with a log of elapsed time every minute.

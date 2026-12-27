@@ -1,0 +1,14 @@
+# Local runtime and configuration
+__pycache__/
+*.py[cod]
+runtime_log.txt
+.DS_Store
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Keep original camera footage local
+*.mov
+*.mp4

@@ -16,20 +16,20 @@ try:
     for i in range(2):  # Adjust range for the number of blinks
         GPIO.output(LED_PIN, GPIO.HIGH)  # Turn LED on
         print(f"Light on {i}")
-        time.sleep(2)  # Wait 0.5 seconds
+        time.sleep(2)  # Wait 2 seconds
         GPIO.output(LED_PIN, GPIO.LOW)  # Turn LED off
         print(f"Light off {i}")
-        time.sleep(2)  # Wait 0.5 seconds
+        time.sleep(2)  # Wait 2 seconds
     
     # Button control
     printing_on_message = False
     while True:
-        if GPIO.input(SWITCH_PIN): # pin is HIGH. Voltage high becauses electricity to to the GPIO pin only
+        if GPIO.input(SWITCH_PIN):  # HIGH when released
             GPIO.output(LED_PIN, GPIO.LOW)
             if not printing_on_message:
                 print("Switch not pressed and light OFF")
                 printing_on_message = True
-        else: # pin is LOW. Voltage low because of short circuit. Electricity has a path directly to ground.
+        else:  # LOW when pressed
             GPIO.output(LED_PIN, GPIO.HIGH)
             if printing_on_message:
                 print("Switch pressed and light ON")
